@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mulish", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cn-orange: #fa7328;
+  --color-cn-orange-hover: #f96b24;
+  --color-cn-amber: #ff8119;
+  --color-cn-surface: #141414;
+  --color-cn-surface-2: #1a1a1a;
+  --color-cn-surface-3: #1f1f1f;
+  --color-cn-border: #2d2d2d;
+  --color-cn-border-light: #403f3f;
+  --color-cn-muted: #adadae;
+  --color-cn-muted-2: #838485;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Mulish", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+}
+
+/* Marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 24s linear infinite;
+}
+
+.animate-marquee-slow:hover,
+.animate-marquee-fast:hover {
+  animation-play-state: paused;
+}
+
+/* Grid background pattern used in Build with AI & InfoEdge cards */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hide scrollbars on horizontal pill/carousel tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hero blue text gradient */
+.hero-headline-gradient {
+  background: linear-gradient(180deg, #ffffff 10%, #a5c0ff 60%, #749bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
